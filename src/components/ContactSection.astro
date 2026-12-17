@@ -1,0 +1,459 @@
+---
+import { SERVICES, SITE } from '../data/aplay';
+---
+
+<section id="iletisim" class="py-[var(--space-section)] bg-[var(--bg-stone)] border-t border-[var(--border-draft)]">
+  <div class="studio-container">
+    <div class="pb-10 border-b border-[var(--border-draft)] flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+      <div>
+        <p class="mono-label text-[var(--accent-terracotta-aa)] m-0 mb-2 font-medium">
+          06 / İLETİŞİM &amp; ÜCRETSİZ KEŞİF
+        </p>
+        <h2 class="display-section m-0">Mamak / Ankara Stüdyomuza Ulaşın</h2>
+      </div>
+      <p class="text-sm font-[var(--font-mono)] text-[var(--ink-muted)] m-0">
+        Doğrudan Telefon · WhatsApp · Yerinde Keşif Randevusu
+      </p>
+    </div>
+
+    <div class="pt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Left 5 cols: Warm Basalt Studio Info Card + Mamak Map -->
+      <div class="lg:col-span-5 flex flex-col gap-6">
+        <div class="bg-[var(--bg-basalt)] text-[var(--bg-paper)] p-6 sm:p-8 border border-[var(--ink-basalt)] on-dark">
+          <p class="mono-label text-[var(--accent-amber)] m-0 mb-3">APLAY YALITIM · MAMAK</p>
+          <h3 class="font-[var(--font-display)] text-2xl font-medium text-[var(--bg-paper)] m-0 mb-6">
+            Ücretsiz keşif ve teknik bilgi için doğrudan arayın.
+          </h3>
+
+          <dl class="space-y-5 m-0">
+            <div class="pb-4 border-b border-white/15">
+              <dt class="mono-label text-[#B8B0A4] mb-1">Telefon &amp; WhatsApp</dt>
+              <dd class="m-0 flex flex-wrap items-center gap-3">
+                <a
+                  href={SITE.phone.href}
+                  class="font-[var(--font-display)] text-2xl text-[var(--bg-paper)] hover:text-[var(--accent-amber)] no-underline"
+                >
+                  {SITE.phone.international}
+                </a>
+              </dd>
+            </div>
+
+            <div class="pb-4 border-b border-white/15">
+              <dt class="mono-label text-[#B8B0A4] mb-1">Adres</dt>
+              <dd class="m-0 text-sm text-[#E8E2D9] leading-relaxed">
+                {SITE.address.full}
+              </dd>
+              <dd class="m-0 mt-2">
+                <a
+                  href={SITE.maps.directions}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mono-label text-[var(--accent-amber)] underline underline-offset-4 hover:text-white"
+                >
+                  Google Haritalar’da Yol Tarifi Al →
+                </a>
+              </dd>
+            </div>
+
+            <div class="pb-4 border-b border-white/15">
+              <dt class="mono-label text-[#B8B0A4] mb-2">Çalışma Saatleri</dt>
+              <dd class="m-0 space-y-1.5 text-sm text-[#E8E2D9]">
+                {
+                  SITE.hours.map((row) => (
+                    <div class="flex flex-wrap justify-between gap-2">
+                      <span class="font-medium text-white">{row.days}</span>
+                      <span class="font-[var(--font-mono)] text-xs text-[#D7D1C7]">{row.time}</span>
+                    </div>
+                  ))
+                }
+              </dd>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <dt class="mono-label text-[#B8B0A4] mb-1">Instagram</dt>
+                <dd class="m-0">
+                  <a
+                    href={SITE.instagram.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-sm font-[var(--font-mono)] text-[var(--bg-paper)] underline underline-offset-4 hover:text-[var(--accent-amber)]"
+                  >
+                    {SITE.instagram.handle}
+                  </a>
+                </dd>
+              </div>
+              <div class="text-end">
+                <dt class="mono-label text-[#B8B0A4] mb-1">Google Puanı</dt>
+                <dd class="m-0 font-[var(--font-mono)] text-sm text-[var(--accent-amber)]">
+                  ★ {SITE.googleRating.score} / {SITE.googleRating.max} ({SITE.googleRating.count} yorum)
+                </dd>
+              </div>
+            </div>
+          </dl>
+
+          <div class="mt-6 pt-5 border-t border-white/15 flex flex-wrap gap-3">
+            <a href={SITE.phone.href} class="btn-dark-surface flex-1">
+              Hemen Ara
+            </a>
+            <a
+              href={SITE.whatsapp.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary flex-1"
+            >
+              WhatsApp ile Yaz
+            </a>
+          </div>
+        </div>
+
+        <!-- Embedded Mamak Google Map -->
+        <div class="border border-[var(--border-draft)] bg-[var(--bg-paper)] p-2">
+          <iframe
+            title="Aplay Yalıtım — Cengizhan Mahallesi, Sultan Fatih Caddesi No:25/3, Mamak Ankara Konum Haritası"
+            src={SITE.maps.embed}
+            width="600"
+            height="280"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            class="block w-full h-64 border-0"
+          ></iframe>
+        </div>
+      </div>
+
+      <!-- Right 7 cols: Accessible Quote Form (Modern Web Guidance :user-invalid + ARIA sync) -->
+      <div class="lg:col-span-7 border border-[var(--border-draft)] bg-[var(--bg-paper)] p-6 sm:p-8 lg:p-10">
+        <div class="pb-5 mb-6 border-b border-[var(--border-draft)]">
+          <h3 id="quote-form-heading" class="display-card m-0 mb-1.5">
+            Ücretsiz Keşif ve Teklif Formu
+          </h3>
+          <p class="text-sm text-[var(--ink-muted)] m-0">
+            Bilgilerinizi doldurun; talebiniz doğrudan WhatsApp hattımıza ({SITE.phone.display})
+            hazır mesaj olarak aktarılır ve ekibimiz aynı gün dönüş sağlar.
+          </p>
+        </div>
+
+        <form id="aplay-quote-form" aria-labelledby="quote-form-heading" novalidate class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div class="flex flex-col gap-1">
+              <label for="quote-name" class="text-sm font-semibold text-[var(--ink-basalt)]">
+                Adınız Soyadınız <span aria-hidden="true" class="text-[var(--accent-terracotta-aa)]">*</span>
+              </label>
+              <span id="quote-name-hint" class="text-xs text-[var(--ink-muted)]">
+                Örn: Ahmet Yılmaz
+              </span>
+              <input
+                type="text"
+                id="quote-name"
+                name="name"
+                class="studio-input"
+                autocomplete="name"
+                enterkeyhint="next"
+                required
+                minlength="2"
+                maxlength="80"
+                aria-describedby="quote-name-hint"
+                data-error="quote-name-error"
+              />
+              <div id="quote-name-error" class="field-error">
+                <span role="img" aria-label="Hata">!</span>
+                <span>Lütfen en az 2 karakterlik ad soyad girin.</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <label for="quote-phone" class="text-sm font-semibold text-[var(--ink-basalt)]">
+                Telefon Numaranız <span aria-hidden="true" class="text-[var(--accent-terracotta-aa)]">*</span>
+              </label>
+              <span id="quote-phone-hint" class="text-xs text-[var(--ink-muted)]">
+                Format: 05XX XXX XX XX
+              </span>
+              <input
+                type="tel"
+                id="quote-phone"
+                name="phone"
+                class="studio-input"
+                autocomplete="tel"
+                inputmode="tel"
+                enterkeyhint="next"
+                required
+                pattern="[0-9+\s()-]{10,18}"
+                aria-describedby="quote-phone-hint"
+                data-error="quote-phone-error"
+              />
+              <div id="quote-phone-error" class="field-error">
+                <span role="img" aria-label="Hata">!</span>
+                <span>Lütfen geçerli bir telefon numarası girin (örn. 0543 926 31 95).</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div class="flex flex-col gap-1">
+              <label for="quote-service" class="text-sm font-semibold text-[var(--ink-basalt)]">
+                İhtiyaç Duyulan Hizmet <span aria-hidden="true" class="text-[var(--accent-terracotta-aa)]">*</span>
+              </label>
+              <span id="quote-service-hint" class="text-xs text-[var(--ink-muted)]">
+                Keşifte en uygun sistem birlikte netleştirilir.
+              </span>
+              <select
+                id="quote-service"
+                name="service"
+                class="studio-select"
+                required
+                aria-describedby="quote-service-hint"
+                data-error="quote-service-error"
+              >
+                <option value="">Hizmet seçiniz…</option>
+                {SERVICES.map((s) => <option value={s.title}>{s.title}</option>)}
+              </select>
+              <div id="quote-service-error" class="field-error">
+                <span role="img" aria-label="Hata">!</span>
+                <span>Lütfen bir yalıtım hizmeti seçin.</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <label for="quote-district" class="text-sm font-semibold text-[var(--ink-basalt)]">
+                İlçe / Mahalle
+              </label>
+              <span id="quote-district-hint" class="text-xs text-[var(--ink-muted)]">
+                Örn: Mamak, Çankaya, Yenimahalle, Keçiören
+              </span>
+              <input
+                type="text"
+                id="quote-district"
+                name="district"
+                class="studio-input"
+                autocomplete="address-level2"
+                enterkeyhint="next"
+                maxlength="80"
+                aria-describedby="quote-district-hint"
+              />
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label for="quote-notes" class="text-sm font-semibold text-[var(--ink-basalt)]">
+              Yapı ve Alan Detayı
+            </label>
+            <span id="quote-notes-hint" class="text-xs text-[var(--ink-muted)]">
+              Yaklaşık metrekare, çatı/teras durumu veya gözlemlenen sızıntı bilgisini yazabilirsiniz.
+            </span>
+            <textarea
+              id="quote-notes"
+              name="notes"
+              class="studio-textarea"
+              maxlength="600"
+              enterkeyhint="done"
+              aria-describedby="quote-notes-hint"
+            ></textarea>
+          </div>
+
+          <fieldset class="border border-[var(--border-draft)] p-4 bg-[var(--bg-limestone)]/60 m-0">
+            <legend class="mono-label text-[var(--ink-basalt)] px-1.5">İletişim Onayı</legend>
+            <div class="flex items-start gap-3">
+              <input
+                type="checkbox"
+                id="quote-consent"
+                name="consent"
+                required
+                data-error="quote-consent-error"
+                class="mt-1 size-5 accent-[var(--accent-terracotta-aa)] shrink-0"
+              />
+              <label for="quote-consent" class="text-sm text-[var(--ink-muted)] leading-snug">
+                Ücretsiz keşif ve teklif bilgilendirmesi amacıyla girdiğim bilgilerin WhatsApp /
+                telefon üzerinden paylaşılmasını onaylıyorum. <span aria-hidden="true" class="text-[var(--accent-terracotta-aa)]">*</span>
+              </label>
+            </div>
+            <div id="quote-consent-error" class="field-error mt-2">
+              <span role="img" aria-label="Hata">!</span>
+              <span>Devam etmek için iletişim onayını işaretlemeniz gerekir.</span>
+            </div>
+          </fieldset>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+            <button type="submit" class="btn-primary">
+              <span>Keşif Talebini Hazırla</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
+              </svg>
+            </button>
+            <p class="text-xs text-[var(--ink-muted)] m-0">
+              <span class="text-[var(--accent-terracotta-aa)] font-semibold">*</span> İşaretli alanlar zorunludur.
+            </p>
+          </div>
+        </form>
+
+        <!-- Accessible Confirmation Panel after valid submission -->
+        <div
+          id="quote-result"
+          role="status"
+          aria-live="polite"
+          hidden
+          class="mt-6 p-5 border-2 border-[var(--success-ink)] bg-[var(--bg-limestone)] space-y-4"
+        >
+          <p class="font-[var(--font-display)] text-lg font-semibold text-[var(--ink-basalt)] m-0">
+            Keşif talebiniz hazırlandı.
+          </p>
+          <p id="quote-summary-text" class="text-sm text-[var(--ink-muted)] m-0 whitespace-pre-line font-[var(--font-mono)]"></p>
+          <div class="flex flex-wrap gap-3">
+            <a
+              id="quote-whatsapp-link"
+              href={SITE.whatsapp.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary"
+            >
+              WhatsApp ile Gönder ({SITE.phone.display})
+            </a>
+            <a href={SITE.phone.href} class="btn-outline">
+              Doğrudan Ara
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ waRawPhone: SITE.phone.raw }}>
+  const form = document.getElementById('aplay-quote-form');
+  const resultBox = document.getElementById('quote-result');
+  const summaryEl = document.getElementById('quote-summary-text');
+  const waLinkEl = document.getElementById('quote-whatsapp-link');
+
+  if (form) {
+    // Single polite live region for after-interaction validation errors (Modern Web Guidance)
+    const announcer = document.createElement('div');
+    announcer.setAttribute('aria-live', 'polite');
+    announcer.className = 'visually-hidden';
+    document.body.append(announcer);
+
+    let announceTimer;
+    const supportsUserInvalid = CSS.supports('selector(:user-invalid)');
+    const touched = new WeakSet();
+
+    const linkError = (el, shown) => {
+      const errorId = el.dataset.error;
+      if (!errorId) return;
+      const ids = (el.getAttribute('aria-describedby') || '')
+        .split(/\s+/)
+        .filter((id) => id && id !== errorId);
+      if (shown) ids.push(errorId);
+      if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+      else el.removeAttribute('aria-describedby');
+    };
+
+    const syncField = (el, announce = false) => {
+      if (!el.matches?.('input, select, textarea')) return;
+      const isInvalid = supportsUserInvalid
+        ? el.matches(':user-invalid')
+        : touched.has(el) && !el.validity.valid;
+
+      if (!supportsUserInvalid && touched.has(el)) {
+        el.classList.toggle('user-invalid-fallback', !el.validity.valid);
+        el.classList.toggle('user-valid-fallback', el.validity.valid);
+      }
+
+      el.setAttribute('aria-invalid', isInvalid ? 'true' : 'false');
+      linkError(el, isInvalid);
+
+      if (el.type === 'checkbox') {
+        const err = document.getElementById(el.dataset.error || '');
+        if (err) err.style.display = isInvalid ? 'flex' : 'none';
+      }
+
+      if (isInvalid && announce) {
+        const errEl = document.getElementById(el.dataset.error || '');
+        if (errEl) {
+          clearTimeout(announceTimer);
+          announcer.textContent = '';
+          announceTimer = setTimeout(() => {
+            announcer.textContent = errEl.textContent?.trim() || '';
+          }, 350);
+        }
+      }
+    };
+
+    const fields = form.querySelectorAll('input, select, textarea');
+    fields.forEach((el) => el.setAttribute('aria-invalid', 'false'));
+
+    form.addEventListener(
+      'blur',
+      (e) => {
+        touched.add(e.target);
+        syncField(e.target, true);
+      },
+      true
+    );
+
+    form.addEventListener('input', (e) => {
+      if (e.target.getAttribute('aria-invalid') === 'true') {
+        syncField(e.target, false);
+      }
+    });
+
+    form.addEventListener('change', (e) => {
+      touched.add(e.target);
+      syncField(e.target, true);
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      let firstInvalid = null;
+      fields.forEach((el) => {
+        touched.add(el);
+        if (!el.validity.valid) {
+          if (!firstInvalid) firstInvalid = el;
+          if (!supportsUserInvalid) {
+            el.classList.add('user-invalid-fallback');
+          }
+          el.setAttribute('aria-invalid', 'true');
+          linkError(el, true);
+          if (el.type === 'checkbox') {
+            const err = document.getElementById(el.dataset.error || '');
+            if (err) err.style.display = 'flex';
+          }
+        }
+      });
+
+      if (!form.checkValidity()) {
+        // Trigger native :user-invalid visual state across fields
+        form.reportValidity();
+        firstInvalid?.focus();
+        return;
+      }
+
+      const data = new FormData(form);
+      const name = String(data.get('name') || '').trim();
+      const phone = String(data.get('phone') || '').trim();
+      const service = String(data.get('service') || '').trim();
+      const district = String(data.get('district') || 'Ankara').trim();
+      const notes = String(data.get('notes') || '').trim();
+
+      const lines = [
+        'Merhaba Aplay Yalıtım, ücretsiz keşif ve teklif talep ediyorum:',
+        `Ad Soyad: ${name}`,
+        `Telefon: ${phone}`,
+        `Hizmet: ${service}`,
+        `İlçe/Mahalle: ${district}`,
+      ];
+      if (notes) lines.push(`Not: ${notes}`);
+
+      const message = lines.join('\n');
+      const waUrl = `https://wa.me/${waRawPhone}?text=${encodeURIComponent(message)}`;
+
+      if (summaryEl) summaryEl.textContent = message;
+      if (waLinkEl) waLinkEl.setAttribute('href', waUrl);
+      if (resultBox) {
+        resultBox.hidden = false;
+        resultBox.scrollIntoView({
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+          block: 'nearest',
+        });
+      }
+    });
+  }
+</script>

@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import HeroMasthead from '../components/HeroMasthead.astro';
+import ServicesIndex from '../components/ServicesIndex.astro';
+import SystemsShowcase from '../components/SystemsShowcase.astro';
+import ProcessRail from '../components/ProcessRail.astro';
+import TypologiesGallery from '../components/TypologiesGallery.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import ContactSection from '../components/ContactSection.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+---
+
+<BaseLayout>
+  <SiteHeader />
+  <main>
+    <HeroMasthead />
+    <ServicesIndex />
+    <SystemsShowcase />
+    <ProcessRail />
+    <TypologiesGallery />
+    <FaqAccordion />
+    <ContactSection />
+  </main>
+  <SiteFooter />
+</BaseLayout>

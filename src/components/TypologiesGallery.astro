@@ -1,0 +1,190 @@
+---
+import { APPLICATION_TYPOLOGIES, TYPOLOGY_CATEGORIES } from '../data/aplay';
+---
+
+<section id="uygulamalar" class="py-[var(--space-section)] bg-[var(--bg-paper)] border-t border-[var(--border-draft)]">
+  <div class="studio-container">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-8 border-b border-[var(--border-draft)]">
+      <div class="lg:col-span-5">
+        <p class="mono-label text-[var(--accent-terracotta-aa)] m-0 mb-2 font-medium">
+          04 / UYGULAMA TİPOLOJİLERİ
+        </p>
+        <h2 class="display-section m-0">Yapı Tipine Göre Saha Çözümlerimiz</h2>
+      </div>
+      <div class="lg:col-span-7 flex flex-col justify-end gap-4">
+        <p class="text-[1rem] text-[var(--ink-muted)] m-0 prose-measure">
+          Geniş site çatılarından müstakil villalara, kubbeli teraslardan toprak altı perde
+          betonlara kadar Ankara genelinde gerçekleştirdiğimiz uygulama türlerini kategoriye göre
+          filtreleyebilirsiniz.
+        </p>
+
+        <!-- Accessible Filter Controls -->
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Uygulama kategorisi filtresi">
+          {
+            TYPOLOGY_CATEGORIES.map((cat, idx) => (
+              <button
+                type="button"
+                class="filter-pill"
+                data-filter-category={cat.id}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+              >
+                {cat.label}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <p id="typology-count" class="mono-label text-[var(--ink-muted)] my-5" aria-live="polite">
+      {APPLICATION_TYPOLOGIES.length} uygulama tipolojisi gösteriliyor
+    </p>
+
+    <!-- Typology Architectural Cards Grid -->
+    <div
+      id="typology-grid"
+      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+    >
+      {
+        APPLICATION_TYPOLOGIES.map((item) => (
+          <article
+            class="typology-card reveal-on-scroll border border-[var(--border-draft)] bg-[var(--bg-limestone)] flex flex-col justify-between transition-colors hover:border-[var(--ink-basalt)]"
+            data-category={item.category}
+          >
+            <div>
+              <!-- Architectural Drafting Elevation Diagram -->
+              <div class="border-b border-[var(--border-draft)] bg-[var(--bg-paper)] p-5 relative">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="font-[var(--font-mono)] text-xs text-[var(--accent-terracotta-aa)] font-medium">
+                    {item.code}
+                  </span>
+                  <span class="font-[var(--font-mono)] text-[0.7rem] uppercase tracking-wider px-2 py-0.5 border border-[var(--border-draft)] text-[var(--ink-muted)]">
+                    {item.categoryLabel}
+                  </span>
+                </div>
+
+                <div class="aspect-[16/9] flex items-center justify-center bg-[var(--bg-limestone)]/70 border border-[var(--border-draft)]/80 px-4">
+                  {item.diagram === 'site-roof' && (
+                    <svg viewBox="0 0 260 120" class="w-full h-full max-h-28" fill="none" aria-hidden="true">
+                      <line x1="16" y1="98" x2="244" y2="98" stroke="#7D7569" stroke-width="1.2" />
+                      <rect x="28" y="42" width="84" height="56" stroke="#1D1C1A" stroke-width="1.6" fill="#FCFBF8" />
+                      <rect x="136" y="32" width="96" height="66" stroke="#1D1C1A" stroke-width="1.6" fill="#FCFBF8" />
+                      <line x1="24" y1="38" x2="116" y2="38" stroke="#C85A32" stroke-width="3.5" />
+                      <line x1="132" y1="28" x2="236" y2="28" stroke="#C85A32" stroke-width="3.5" />
+                      <path d="M40 54h14v12H40zM64 54h14v12H64zM88 54h14v12H88zM150 48h16v14h-16zM176 48h16v14h-16zM202 48h16v14h-16z" stroke="#A69C8D" stroke-width="1.1" />
+                    </svg>
+                  )}
+                  {item.diagram === 'block-terrace' && (
+                    <svg viewBox="0 0 260 120" class="w-full h-full max-h-28" fill="none" aria-hidden="true">
+                      <line x1="16" y1="100" x2="244" y2="100" stroke="#7D7569" stroke-width="1.2" />
+                      <path d="M46 100V40h168v60" stroke="#1D1C1A" stroke-width="1.6" fill="#FCFBF8" />
+                      <path d="M46 40v-12h10v12M204 40v-12h10v12" stroke="#1D1C1A" stroke-width="1.4" />
+                      <line x1="56" y1="36" x2="204" y2="36" stroke="#C85A32" stroke-width="3.5" />
+                      <path d="M130 14v12M114 18l8 8M146 18l-8 8" stroke="#D98E32" stroke-width="1.8" stroke-linecap="round" />
+                      <line x1="66" y1="62" x2="194" y2="62" stroke="#D5CCB9" stroke-width="1.2" stroke-dasharray="4 4" />
+                      <line x1="66" y1="80" x2="194" y2="80" stroke="#D5CCB9" stroke-width="1.2" stroke-dasharray="4 4" />
+                    </svg>
+                  )}
+                  {item.diagram === 'villa-roof' && (
+                    <svg viewBox="0 0 260 120" class="w-full h-full max-h-28" fill="none" aria-hidden="true">
+                      <line x1="16" y1="100" x2="244" y2="100" stroke="#7D7569" stroke-width="1.2" />
+                      <polygon points="44,54 130,20 216,54" fill="#FCFBF8" stroke="#1D1C1A" stroke-width="1.6" />
+                      <polyline points="38,52 130,15 222,52" stroke="#C85A32" stroke-width="3.5" fill="none" />
+                      <rect x="60" y="54" width="140" height="46" fill="#FCFBF8" stroke="#1D1C1A" stroke-width="1.6" />
+                      <rect x="82" y="68" width="28" height="32" stroke="#A69C8D" stroke-width="1.2" />
+                      <rect x="134" y="68" width="44" height="20" stroke="#A69C8D" stroke-width="1.2" />
+                    </svg>
+                  )}
+                  {item.diagram === 'dome-terrace' && (
+                    <svg viewBox="0 0 260 120" class="w-full h-full max-h-28" fill="none" aria-hidden="true">
+                      <line x1="16" y1="100" x2="244" y2="100" stroke="#7D7569" stroke-width="1.2" />
+                      <path d="M54 62 A76 42 0 0 1 206 62 Z" fill="#FCFBF8" stroke="#1D1C1A" stroke-width="1.6" />
+                      <path d="M50 60 A80 46 0 0 1 210 60" stroke="#C85A32" stroke-width="3.5" fill="none" />
+                      <rect x="44" y="62" width="172" height="38" fill="#FCFBF8" stroke="#1D1C1A" stroke-width="1.6" />
+                      <line x1="130" y1="16" x2="130" y2="62" stroke="#D5CCB9" stroke-width="1.2" stroke-dasharray="3 3" />
+                    </svg>
+                  )}
+                  {item.diagram === 'foundation' && (
+                    <svg viewBox="0 0 260 120" class="w-full h-full max-h-28" fill="none" aria-hidden="true">
+                      <line x1="16" y1="36" x2="244" y2="36" stroke="#7D7569" stroke-width="1.4" stroke-dasharray="5 3" />
+                      <rect x="64" y="28" width="132" height="62" fill="#FCFBF8" stroke="#1D1C1A" stroke-width="1.6" />
+                      <polyline points="58,36 58,95 202,95 202,36" stroke="#C85A32" stroke-width="3.8" fill="none" />
+                      <path d="M28 56q8-6 16 0M28 74q8-6 16 0M216 56q8-6 16 0M216 74q8-6 16 0" stroke="#A69C8D" stroke-width="1.5" stroke-linecap="round" />
+                    </svg>
+                  )}
+                  {item.diagram === 'liquid-terrace' && (
+                    <svg viewBox="0 0 260 120" class="w-full h-full max-h-28" fill="none" aria-hidden="true">
+                      <rect x="36" y="72" width="188" height="24" fill="#EAE3D7" stroke="#1D1C1A" stroke-width="1.5" />
+                      <rect x="36" y="58" width="188" height="14" fill="#FCFBF8" stroke="#1D1C1A" stroke-width="1.2" />
+                      <path d="M36 56 Q90 48 130 56 T224 56" stroke="#C85A32" stroke-width="4" fill="none" />
+                      <path d="M188 26l14 14-6 6-14-14z" stroke="#1D1C1A" stroke-width="1.4" fill="#FCFBF8" />
+                      <line x1="172" y1="50" x2="186" y2="38" stroke="#1D1C1A" stroke-width="1.5" />
+                    </svg>
+                  )}
+                  {item.diagram === 'wet-room' && (
+                    <svg viewBox="0 0 260 120" class="w-full h-full max-h-28" fill="none" aria-hidden="true">
+                      <rect x="44" y="22" width="172" height="76" fill="#FCFBF8" stroke="#1D1C1A" stroke-width="1.6" />
+                      <polyline points="48,40 48,94 212,94 212,40" stroke="#C85A32" stroke-width="3.5" fill="none" />
+                      <path d="M74 22v68M104 22v68M134 22v68M164 22v68M194 22v68M48 54h164M48 74h164" stroke="#D5CCB9" stroke-width="1" />
+                      <circle cx="130" cy="88" r="4" fill="#1D1C1A" />
+                    </svg>
+                  )}
+                </div>
+              </div>
+
+              <!-- Card Body -->
+              <div class="p-5 sm:p-6">
+                <p class="mono-label text-[0.7rem] text-[var(--accent-terracotta-aa)] m-0 mb-1.5">
+                  {item.system}
+                </p>
+                <h3 class="display-card m-0 mb-2.5">{item.title}</h3>
+                <p class="text-sm text-[var(--ink-muted)] leading-relaxed m-0">
+                  {item.summary}
+                </p>
+              </div>
+            </div>
+
+            <div class="px-5 sm:px-6 pb-5 pt-4 border-t border-[var(--border-draft)]">
+              <ul class="list-none m-0 p-0 space-y-1.5">
+                {item.details.map((detail) => (
+                  <li class="flex items-center gap-2 text-xs font-[var(--font-mono)] text-[var(--ink-basalt)]">
+                    <span class="text-[var(--accent-terracotta-aa)]" aria-hidden="true">—</span>
+                    <span>{detail}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  const buttons = Array.from(document.querySelectorAll('[data-filter-category]'));
+  const cards = Array.from(document.querySelectorAll('.typology-card'));
+  const countEl = document.getElementById('typology-count');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.getAttribute('data-filter-category') || 'tumu';
+
+      buttons.forEach((b) => {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+
+      let visible = 0;
+      cards.forEach((card) => {
+        const cat = card.getAttribute('data-category');
+        const show = selected === 'tumu' || cat === selected;
+        card.toggleAttribute('hidden', !show);
+        if (show) visible += 1;
+      });
+
+      if (countEl) {
+        countEl.textContent = `${visible} uygulama tipolojisi gösteriliyor`;
+      }
+    });
+  });
+</script>

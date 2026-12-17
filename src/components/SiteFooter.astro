@@ -1,0 +1,68 @@
+---
+import { SITE } from '../data/aplay';
+import { withBase } from '../utils/url';
+---
+
+<footer class="bg-[var(--bg-basalt)] text-[var(--bg-paper)] border-t border-[var(--ink-basalt)] on-dark">
+  <div class="studio-container py-14">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/15">
+      <div class="md:col-span-5 space-y-4">
+        <a href={withBase('/')} class="inline-flex items-center gap-3 text-[var(--bg-paper)] no-underline">
+          <svg width="32" height="32" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect width="64" height="64" fill="#FCFBF8" />
+            <path d="M14 44L32 16L50 44" stroke="#1D1C1A" stroke-width="4" stroke-linecap="square" />
+            <path d="M22 44L32 28L42 44" stroke="#C85A32" stroke-width="3.5" stroke-linecap="square" />
+            <line x1="14" y1="51" x2="50" y2="51" stroke="#C85A32" stroke-width="3" />
+          </svg>
+          <span class="font-[var(--font-display)] text-2xl font-semibold">{SITE.name}</span>
+        </a>
+        <p class="text-sm text-[#CFC8BC] leading-relaxed max-w-md m-0">
+          Mamak / Ankara merkezli su yalıtımı, çatı ve teras izolasyonu, temel bohçalama, sürme
+          izolasyon, PVC ve TPO membran sistemleri uygulama firması.
+        </p>
+      </div>
+
+      <nav class="md:col-span-3 space-y-3" aria-label="Alt bilgi bağlantıları">
+        <p class="mono-label text-[var(--accent-amber)] m-0">Bölümler</p>
+        <ul class="list-none m-0 p-0 space-y-2 text-sm">
+          <li><a href="#hizmetler" class="text-[#E8E2D9] hover:text-white no-underline">Hizmetler</a></li>
+          <li><a href="#sistemler" class="text-[#E8E2D9] hover:text-white no-underline">PVC · TPO · Sürme</a></li>
+          <li><a href="#surec" class="text-[#E8E2D9] hover:text-white no-underline">4 Adımlı Süreç</a></li>
+          <li><a href="#uygulamalar" class="text-[#E8E2D9] hover:text-white no-underline">Uygulama Tipolojileri</a></li>
+          <li><a href="#sss" class="text-[#E8E2D9] hover:text-white no-underline">Sıkça Sorulan Sorular</a></li>
+          <li><a href="#iletisim" class="text-[#E8E2D9] hover:text-white no-underline">Ücretsiz Keşif &amp; İletişim</a></li>
+        </ul>
+      </nav>
+
+      <div class="md:col-span-4 space-y-3">
+        <p class="mono-label text-[var(--accent-amber)] m-0">İletişim</p>
+        <address class="not-italic text-sm text-[#E8E2D9] space-y-2">
+          <p class="m-0">{SITE.address.full}</p>
+          <p class="m-0">
+            <a href={SITE.phone.href} class="font-[var(--font-mono)] text-white hover:text-[var(--accent-amber)] no-underline">
+              {SITE.phone.international}
+            </a>
+          </p>
+          <p class="m-0 text-xs text-[#B8B0A4]">
+            Hafta içi 08:30–18:30 · Cumartesi 09:00–15:00
+          </p>
+          <p class="m-0 pt-1">
+            <a
+              href={SITE.instagram.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-[var(--font-mono)] text-xs text-[var(--accent-amber)] underline underline-offset-4 hover:text-white"
+            >
+              Instagram: {SITE.instagram.handle}
+            </a>
+          </p>
+        </address>
+      </div>
+    </div>
+
+    <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs font-[var(--font-mono)] text-[#B8B0A4]">
+      <p class="m-0">© {new Date().getFullYear()} {SITE.name}. Tüm hakları saklıdır.</p>
+      <p class="m-0">Mamak / Ankara · Su, Çatı ve Membran Yalıtımı</p>
+    </div>
+  </div>
+</footer>

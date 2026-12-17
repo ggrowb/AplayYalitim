@@ -1,0 +1,72 @@
+---
+import { PROCESS_STEPS, SITE } from '../data/aplay';
+---
+
+<section id="surec" class="py-[var(--space-section)] border-t border-[var(--border-draft)]">
+  <div class="studio-container">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-10 lg:pb-12">
+      <div class="lg:col-span-5">
+        <p class="mono-label text-[var(--accent-terracotta-aa)] m-0 mb-2 font-medium">
+          03 / ÇALIŞMA SÜRECİ
+        </p>
+        <h2 class="display-section m-0">Dört Adımda Şeffaf ve Garantili Uygulama</h2>
+      </div>
+      <div class="lg:col-span-7 flex flex-col justify-end">
+        <p class="text-[1.02rem] text-[var(--ink-muted)] m-0 prose-measure">
+          İlk keşiften yazılı garanti belgesinin teslimine kadar her aşama önceden planlanır;
+          uygulama sırasında sürpriz maliyet veya belirsiz takvimle karşılaşmazsınız.
+        </p>
+      </div>
+    </div>
+
+    <!-- 4-Step Architectural Process Rail (CSS Grid + Subgrid) -->
+    <ol class="process-grid list-none m-0 p-0">
+      {
+        PROCESS_STEPS.map((step, index) => (
+          <li class="process-step-card reveal-on-scroll border border-[var(--border-draft)] bg-[var(--bg-paper)] p-6 relative">
+            <div class="flex items-center justify-between gap-3 pb-4 border-b border-[var(--border-draft)]">
+              <span class="font-[var(--font-mono)] text-2xl font-medium text-[var(--accent-terracotta-aa)] leading-none">
+                {step.number}
+              </span>
+              <span class="mono-label text-[0.7rem] text-[var(--ink-muted)]">
+                Adım {index + 1} / 4
+              </span>
+            </div>
+
+            <div>
+              <h3 class="display-card m-0">{step.title}</h3>
+              <p class="mono-label text-[0.72rem] text-[var(--accent-terracotta-aa)] mt-1.5 mb-0">
+                {step.subtitle}
+              </p>
+            </div>
+
+            <p class="text-sm text-[var(--ink-muted)] leading-relaxed m-0 self-start">
+              {step.desc}
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <!-- Written Warranty Editorial Callout -->
+    <div class="mt-8 border border-[var(--ink-basalt)] bg-[var(--bg-basalt)] text-[var(--bg-paper)] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 on-dark">
+      <div class="space-y-2 max-w-2xl">
+        <p class="mono-label text-[var(--accent-amber)] m-0">
+          YAZILI UYGULAMA GARANTİSİ · ANKARA
+        </p>
+        <h3 class="font-[var(--font-display)] text-2xl sm:text-3xl font-medium text-[var(--bg-paper)] m-0">
+          Malzeme ve işçilikte sözlü değil, yazılı güvence veriyoruz.
+        </h3>
+        <p class="text-sm sm:text-base text-[#D7D1C7] m-0">
+          Tamamlanan her su, çatı ve membran uygulaması kontrol edildikten sonra yazılı garanti ile
+          teslim edilir; teslim sonrasında da tek telefonla yanınızdayız.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <a href={SITE.phone.href} class="btn-dark-surface">
+          <span>Hemen Ara: {SITE.phone.display}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

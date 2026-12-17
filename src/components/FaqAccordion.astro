@@ -1,0 +1,36 @@
+---
+import { FAQ_ITEMS } from '../data/aplay';
+---
+
+<section id="sss" class="py-[var(--space-section)] border-t border-[var(--border-draft)]">
+  <div class="studio-container">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-4">
+        <p class="mono-label text-[var(--accent-terracotta-aa)] m-0 mb-2 font-medium">
+          05 / SIKÇA SORULAN SORULAR
+        </p>
+        <h2 class="display-section m-0 mb-4">Keşif ve Uygulama Hakkında Merak Edilenler</h2>
+        <p class="text-[0.98rem] text-[var(--ink-muted)] m-0">
+          Aklınızdaki teknik sorular için doğrudan telefon veya WhatsApp hattımızdan da bilgi
+          alabilirsiniz.
+        </p>
+      </div>
+
+      <div class="lg:col-span-8 border-t border-[var(--border-draft)]">
+        {
+          FAQ_ITEMS.map((item, idx) => (
+            <details class="faq-item" name="aplay-faq" open={idx === 0}>
+              <summary>
+                <span>{item.q}</span>
+                <span class="faq-indicator" aria-hidden="true">+</span>
+              </summary>
+              <div class="pb-6 pe-4 text-[0.98rem] text-[var(--ink-muted)] leading-relaxed prose-measure">
+                <p class="m-0">{item.a}</p>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

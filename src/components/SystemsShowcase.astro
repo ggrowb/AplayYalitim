@@ -1,0 +1,111 @@
+---
+import { Picture } from 'astro:assets';
+import { SYSTEM_COMPARISON } from '../data/aplay';
+import systemsDiagramImg from '../assets/systems-tpo-pvc-visual.png';
+---
+
+<section id="sistemler" class="py-[var(--space-section)] bg-[var(--bg-stone)] border-t border-[var(--border-draft)]">
+  <div class="studio-container">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      <!-- Left 5 cols: Architectural Cross-Section Visual -->
+      <div class="lg:col-span-5 reveal-on-scroll">
+        <p class="mono-label text-[var(--accent-terracotta-aa)] m-0 mb-2 font-medium">
+          02 / SİSTEM &amp; KATMAN MİMARİSİ
+        </p>
+        <h2 class="display-section m-0 mb-5">Doğru Yüzeye Doğru Yalıtım Katmanı</h2>
+        <p class="text-[1rem] text-[var(--ink-muted)] m-0 mb-6 prose-measure">
+          TSE ve Avrupa standartlarına uygun PVC membran, güneş yansıtıcı TPO membran ve eksiz sürme
+          izolasyon sistemlerini yapınızın iklim ve kullanım koşullarına göre seçiyoruz.
+        </p>
+
+        <figure class="m-0">
+          <div class="border border-[var(--border-draft)] bg-[var(--bg-paper)] p-2.5">
+            <div class="aspect-[4/3] overflow-hidden bg-[#F5F1EA]">
+              <Picture
+                src={systemsDiagramImg}
+                formats={['avif', 'webp']}
+                widths={[640, 1024, 1600]}
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                alt="1 TPO/PVC Membran, 2 Isı ve Koruma Katmanı, 3 Buhar Kesici ve 4 Betonarme Döşeme katmanlarını gösteren Aplay Yalıtım çatı ve teras sistem kesiti"
+                loading="lazy"
+                decoding="async"
+                class="block w-full h-full object-contain"
+              />
+            </div>
+          </div>
+          <figcaption class="mt-2.5 font-[var(--font-mono)] text-xs text-[var(--ink-muted)]">
+            FİG. 02 — Çok Katmanlı Çatı ve Teras Yalıtım Kesiti (Membran · Isı Yalıtımı · Buhar Kesici · Beton)
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Right 7 cols: Accessible System Comparison Table -->
+      <div class="lg:col-span-7 reveal-on-scroll">
+        <div class="border border-[var(--border-draft)] bg-[var(--bg-paper)] p-5 sm:p-7">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 pb-4 border-b border-[var(--border-draft)] mb-5">
+            <h3 class="display-card m-0">PVC · TPO · Sürme İzolasyon Karşılaştırması</h3>
+            <span class="mono-label text-[var(--ink-muted)]">Teknik Özet</span>
+          </div>
+
+          <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Yalıtım sistemleri karşılaştırma tablosu">
+            <table class="w-full border-collapse text-start text-sm">
+              <caption class="visually-hidden">
+                PVC Membran, TPO Membran ve Sürme İzolasyon sistemlerinin temel performans karşılaştırması
+              </caption>
+              <thead>
+                <tr class="border-b-2 border-[var(--ink-basalt)]">
+                  <th scope="col" class="py-3 pe-4 font-[var(--font-mono)] text-xs uppercase tracking-wider text-[var(--ink-muted)] text-start">
+                    Kriter
+                  </th>
+                  <th scope="col" class="py-3 px-3 font-[var(--font-display)] text-base font-semibold text-[var(--ink-basalt)] text-start">
+                    PVC Membran
+                  </th>
+                  <th scope="col" class="py-3 px-3 font-[var(--font-display)] text-base font-semibold text-[var(--accent-terracotta-aa)] text-start">
+                    TPO Membran
+                  </th>
+                  <th scope="col" class="py-3 ps-3 font-[var(--font-display)] text-base font-semibold text-[var(--ink-basalt)] text-start">
+                    Sürme İzolasyon
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--border-draft)]">
+                {
+                  SYSTEM_COMPARISON.map((row) => (
+                    <tr>
+                      <th
+                        scope="row"
+                        class="py-4 pe-4 font-semibold text-[var(--ink-basalt)] align-top text-start whitespace-nowrap"
+                      >
+                        {row.criterion}
+                      </th>
+                      <td class="py-4 px-3 text-[var(--ink-muted)] align-top leading-relaxed">
+                        {row.pvc}
+                      </td>
+                      <td class="py-4 px-3 text-[var(--ink-basalt)] align-top leading-relaxed bg-[var(--bg-limestone)]/60">
+                        {row.tpo}
+                      </td>
+                      <td class="py-4 ps-3 text-[var(--ink-muted)] align-top leading-relaxed">
+                        {row.surme}
+                      </td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Standards Banner -->
+          <div class="mt-6 pt-5 border-t border-[var(--border-draft)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p class="text-sm text-[var(--ink-muted)] m-0">
+              <strong class="text-[var(--ink-basalt)]">Kararsız mısınız?</strong> Ücretsiz keşif
+              sırasında çatı eğimi, güneş yükü ve zemin durumuna göre en doğru sistemi birlikte seçiyoruz.
+            </p>
+            <a href="#iletisim" class="btn-outline !min-h-[2.65rem] !px-4 text-sm shrink-0">
+              Keşif Randevusu Al
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

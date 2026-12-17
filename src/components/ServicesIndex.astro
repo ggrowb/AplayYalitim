@@ -1,0 +1,206 @@
+---
+import { SERVICES } from '../data/aplay';
+---
+
+<section id="hizmetler" class="py-[var(--space-section)] border-t border-[var(--border-draft)]">
+  <div class="studio-container">
+    <!-- Section Heading -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-10 lg:pb-12 border-b border-[var(--border-draft)]">
+      <div class="lg:col-span-4">
+        <p class="mono-label text-[var(--accent-terracotta-aa)] m-0 mb-2 font-medium">
+          01 / UZMANLIK ALANLARI
+        </p>
+        <h2 class="display-section m-0">Yedi Temel Yalıtım Disiplini</h2>
+      </div>
+      <div class="lg:col-span-8 lg:pl-8 flex flex-col justify-end">
+        <p class="text-[1.03rem] text-[var(--ink-muted)] m-0 prose-measure">
+          Temel bohçalamadan güneşe açık geniş teras çatılara, fayans altı ıslak hacimlerden sıcak
+          hava kaynaklı sentetik membranlara kadar her yapı yüzeyine doğru katman çözümü uygularız.
+        </p>
+      </div>
+    </div>
+
+    <!-- Architectural Numbered Index -->
+    <ol class="list-none m-0 p-0 divide-y divide-[var(--border-draft)] border-b border-[var(--border-draft)]">
+      {
+        SERVICES.map((service) => (
+          <li class="service-card-wrap reveal-on-scroll">
+            <article class="service-card-inner grid grid-cols-1 gap-4 lg:gap-8 py-7 lg:py-8 hover:bg-[var(--bg-paper)] transition-colors px-2 sm:px-4 -mx-2 sm:-mx-4">
+              <div class="flex items-center gap-3 lg:w-32">
+                <span class="font-[var(--font-mono)] text-sm font-medium text-[var(--accent-terracotta-aa)]">
+                  {service.code}
+                </span>
+                <span class="mono-label text-[0.7rem] text-[var(--ink-muted)] lg:hidden">
+                  {service.systemType}
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-start">
+                <div class="md:col-span-5">
+                  <h3 class="display-card m-0">{service.title}</h3>
+                  <p class="mono-label text-[0.7rem] text-[var(--ink-muted)] mt-1.5 mb-0 hidden lg:block">
+                    {service.systemType}
+                  </p>
+                </div>
+                <div class="md:col-span-7">
+                  <p class="text-[0.98rem] text-[var(--ink-muted)] m-0 leading-relaxed">
+                    {service.shortDesc}
+                  </p>
+                  <ul class="flex flex-wrap gap-2 list-none m-0 p-0 mt-3.5" aria-label={`${service.title} yüzeyleri`}>
+                    {service.surfaces.map((surface) => (
+                      <li class="font-[var(--font-mono)] text-[0.72rem] px-2.5 py-1 border border-[var(--border-draft)] bg-[var(--bg-limestone)] text-[var(--ink-basalt)]">
+                        {surface}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <div class="flex items-center lg:justify-end">
+                <button
+                  type="button"
+                  class="btn-outline !min-h-[2.65rem] !px-4 text-sm whitespace-nowrap"
+                  data-open-service={service.id}
+                >
+                  <span>Detay İncele</span>
+                  <span aria-hidden="true">+</span>
+                </button>
+              </div>
+            </article>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+
+  <!-- Native Modal Dialog for Service Specification Sheet -->
+  <dialog
+    id="service-spec-dialog"
+    class="service-dialog"
+    closedby="any"
+    aria-labelledby="dialog-service-title"
+  >
+    <div class="p-6 sm:p-8">
+      <div class="flex items-start justify-between gap-4 pb-5 border-b border-[var(--border-draft)]">
+        <div>
+          <p id="dialog-service-meta" class="mono-label text-[var(--accent-terracotta-aa)] m-0 mb-1.5"></p>
+          <h3 id="dialog-service-title" class="display-card m-0"></h3>
+        </div>
+        <form method="dialog">
+          <button
+            type="submit"
+            class="inline-flex items-center justify-center min-h-[2.65rem] px-3.5 border border-[var(--ink-basalt)] bg-transparent text-[var(--ink-basalt)] font-[var(--font-mono)] text-xs uppercase tracking-wider cursor-pointer hover:bg-[var(--ink-basalt)] hover:text-[var(--bg-paper)] transition-colors"
+          >
+            Kapat ✕
+          </button>
+        </form>
+      </div>
+
+      <div class="py-6 space-y-5">
+        <p id="dialog-service-scope" class="text-[1rem] leading-relaxed text-[var(--ink-muted)] m-0"></p>
+
+        <div>
+          <p class="mono-label text-[var(--ink-basalt)] font-medium m-0 mb-2.5">
+            Öne Çıkan Uygulama Avantajları
+          </p>
+          <ul id="dialog-service-highlights" class="space-y-2 list-none m-0 p-0"></ul>
+        </div>
+
+        <div>
+          <p class="mono-label text-[var(--ink-basalt)] font-medium m-0 mb-2.5">
+            Uygulama Yüzeyleri
+          </p>
+          <ul id="dialog-service-surfaces" class="flex flex-wrap gap-2 list-none m-0 p-0"></ul>
+        </div>
+      </div>
+
+      <div class="pt-5 border-t border-[var(--border-draft)] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <span class="font-[var(--font-mono)] text-xs text-[var(--ink-muted)]">
+          Ücretsiz keşif &amp; yazılı garanti dahildir.
+        </span>
+        <button type="button" id="dialog-request-quote" class="btn-primary">
+          Bu Hizmet İçin Keşif İste
+        </button>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<script define:vars={{ servicesData: SERVICES }}>
+  const dialog = document.getElementById('service-spec-dialog');
+  const titleEl = document.getElementById('dialog-service-title');
+  const metaEl = document.getElementById('dialog-service-meta');
+  const scopeEl = document.getElementById('dialog-service-scope');
+  const highlightsEl = document.getElementById('dialog-service-highlights');
+  const surfacesEl = document.getElementById('dialog-service-surfaces');
+  const requestBtn = document.getElementById('dialog-request-quote');
+
+  let activeServiceTitle = '';
+
+  document.querySelectorAll('[data-open-service]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-open-service');
+      const service = servicesData.find((s) => s.id === id);
+      if (!service || !dialog) return;
+
+      activeServiceTitle = service.title;
+      if (metaEl) metaEl.textContent = `${service.code} / ${service.systemType}`;
+      if (titleEl) titleEl.textContent = service.title;
+      if (scopeEl) scopeEl.textContent = service.scope;
+
+      if (highlightsEl) {
+        highlightsEl.replaceChildren(
+          ...service.highlights.map((item) => {
+            const li = document.createElement('li');
+            li.className = 'flex items-start gap-2.5 text-sm text-[var(--ink-basalt)]';
+            const dot = document.createElement('span');
+            dot.setAttribute('aria-hidden', 'true');
+            dot.className = 'text-[var(--accent-terracotta-aa)] font-bold leading-snug';
+            dot.textContent = '▪';
+            const text = document.createElement('span');
+            text.textContent = item;
+            li.append(dot, text);
+            return li;
+          })
+        );
+      }
+
+      if (surfacesEl) {
+        surfacesEl.replaceChildren(
+          ...service.surfaces.map((surface) => {
+            const li = document.createElement('li');
+            li.className =
+              'font-[var(--font-mono)] text-xs px-2.5 py-1 border border-[var(--border-draft)] bg-[var(--bg-limestone)] text-[var(--ink-basalt)]';
+            li.textContent = surface;
+            return li;
+          })
+        );
+      }
+
+      dialog.showModal();
+    });
+  });
+
+  // Backdrop click fallback for browsers without closedby="any"
+  dialog?.addEventListener('click', (event) => {
+    if (event.target === dialog) {
+      dialog.close();
+    }
+  });
+
+  requestBtn?.addEventListener('click', () => {
+    dialog?.close();
+    const select = document.getElementById('quote-service');
+    if (select && activeServiceTitle) {
+      for (const opt of select.options) {
+        if (opt.value === activeServiceTitle) {
+          select.value = activeServiceTitle;
+          break;
+        }
+      }
+    }
+    const contact = document.getElementById('iletisim');
+    contact?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    setTimeout(() => document.getElementById('quote-name')?.focus(), 250);
+  });
+</script>
